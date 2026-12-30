@@ -1,1 +1,16 @@
-{"dependencies":{"@stellar/stellar-sdk":"^13.3.0"},"name":"reentry-receipts-stellar","scripts":{"demo":"node src/demo-testnet.js","start":"python3 -m http.server 4173 --directory public","test":"node --test"},"type":"module","version":"1.0.0"}
+{
+  "name": "reentry-receipts-stellar",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reentry Receipts: proof of reentry milestones on Stellar without handing over the file.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "start": "python3 -m http.server 4173 --directory web",
+    "hash-demo-docs": "node scripts/hash-demo-docs.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

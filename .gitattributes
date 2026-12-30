@@ -1,0 +1,2 @@
+web/demo-docs/*.txt -text
+artifacts/*.wasm binary

@@ -1,0 +1,12 @@
+{
+  "proofVersion": "v1",
+  "note": "Earlier v1 proof. Made on 2026-12-25 by the earlier version of this repo's code (src/demo-testnet.js, since removed). It is a classic Stellar transaction with a manageData entry named reentry_receipt and a hash memo. It is not a Soroban contract call and is not produced by contracts/reentry-attest.",
+  "hash": "994e57942afb65af5a65b406ffc6ed7572f44ca3cf38f576fcc9badf74967ce2",
+  "category": "class-attendance",
+  "issuedAt": "2026-12-25T18:13:35.404Z",
+  "issuer": "GCC5CAUFAQ4QK3TKUMEO5T5NVLMOTP7MJ3DQBDAKYUKIN5MOVLIPPIS2",
+  "txHash": "6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0",
+  "txUrl": "https://stellar.expert/explorer/testnet/tx/6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0",
+  "network": "Stellar testnet",
+  "personalDataOnChain": false
+}

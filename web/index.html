@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reentry Receipts: proof without handing over the file</title>
+    <meta
+      name="description"
+      content="A Stellar attestation registry for reentry milestones. Issuers and participants co-sign, only a SHA-256 hash goes on chain, and verifiers check the file in their own browser."
+    />
+    <meta name="theme-color" content="#0b1a33" />
+    <link rel="icon" href="logo.webp" type="image/webp" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#wallet">
+          <img src="logo.webp" alt="" width="44" height="44" />
+          <span>
+            <strong>Reentry Receipts</strong>
+            <small>Proof without handing over the file.</small>
+          </span>
+        </a>
+        <nav class="tabs" role="tablist" aria-label="Sections">
+          <button role="tab" id="tab-wallet" aria-controls="panel-wallet" aria-selected="true" data-tab="wallet">Proof wallet</button>
+          <button role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false" data-tab="verify">Verify a file</button>
+          <button role="tab" id="tab-issuers" aria-controls="panel-issuers" aria-selected="false" data-tab="issuers">Issuers</button>
+          <button role="tab" id="tab-proof" aria-controls="panel-proof" aria-selected="false" data-tab="proof">On Stellar</button>
+        </nav>
+      </div>
+    </header>
+
+    <div id="mode-banner" class="banner" role="status" aria-live="polite">Loading...</div>
+
+    <main id="main" class="wrap">
+      <section class="hero">
+        <h1>Show the milestone. Keep the file.</h1>
+        <p>
+          People on supervision or coming home prove check-ins, classes, treatment, work search and jobs to
+          several offices. Each office asks for the whole document. Here the office that wrote the document
+          anchors only its fingerprint on Stellar, and the participant decides who sees the file.
+        </p>
+        <ol class="steps">
+          <li><b>Both sign.</b> The issuer and the participant co-sign every attestation. No consent, no record.</li>
+          <li><b>Hash only.</b> A SHA-256 fingerprint and a category go on chain. No names, no file.</li>
+          <li><b>Check locally.</b> A verifier hashes the shared file in the browser and asks the contract.</li>
+        </ol>
+      </section>
+
+      <section id="panel-wallet" role="tabpanel" aria-labelledby="tab-wallet" class="panel">
+        <div class="card who">
+          <div>
+            <div class="eyebrow">Participant</div>
+            <h2 id="subject-label">Loading</h2>
+            <p class="muted">
+              Identified only by a Stellar address they control: <code id="subject-address"></code>.
+              No name is stored on chain.
+            </p>
+          </div>
+          <div class="totals" id="totals"></div>
+        </div>
+
+        <h3 class="section-title">Milestones by category</h3>
+        <div class="tiles" id="tiles"></div>
+        <p class="muted small" id="summary-note"></p>
+
+        <div class="timeline-head">
+          <h3 class="section-title">Timeline</h3>
+          <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="muted small">
+          Items the participant hid do not show here. The issuer's record is not deleted, and it still verifies if
+          the participant chooses to share that file.
+        </p>
+      </section>
+
+      <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" class="panel" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="eyebrow">Verifier</div>
+            <h2>Check a file someone shared with you</h2>
+            <label class="drop" id="drop">
+              <input type="file" id="file" />
+              <span class="drop-title">Drop the file here, or tap to choose</span>
+              <span class="drop-sub">It is hashed in this browser with SubtleCrypto. The file is never uploaded.</span>
+            </label>
+            <div class="row">
+              <label for="att-id">Attestation ID <span class="muted">(optional)</span></label>
+              <input id="att-id" inputmode="numeric" pattern="[0-9]*" placeholder="Found from the hash if empty" />
+            </div>
+            <p class="hash-line">SHA-256: <code id="hash-out">none yet</code></p>
+            <p class="muted small" id="privacy-note"></p>
+          </div>
+          <div class="card result" id="result" aria-live="polite">
+            <div class="eyebrow">Result</div>
+            <p class="muted">Choose a file to see what the contract says about it.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Try it with the fictional sample files</h3>
+          <p class="muted small">
+            Download one, then drop it above. The edited offer letter has one number changed, so it fails.
+          </p>
+          <ul class="samples" id="samples"></ul>
+        </div>
+      </section>
+
+      <section id="panel-issuers" role="tabpanel" aria-labelledby="tab-issuers" class="panel" hidden>
+        <p class="lead">
+          The registry admin registers each issuer with a display name and the categories it may attest. An
+          employer cannot write a check-in. A suspended issuer cannot attest, and its records read
+          "Issuer suspended" until it is reinstated.
+        </p>
+        <div class="issuers" id="issuers"></div>
+      </section>
+
+      <section id="panel-proof" role="tabpanel" aria-labelledby="tab-proof" class="panel" hidden>
+        <div class="card">
+          <div class="eyebrow">Soroban contract: reentry-attest</div>
+          <h2 id="contract-line">Pending deploy</h2>
+          <dl class="facts" id="contract-facts"></dl>
+          <ol class="txs" id="txs"></ol>
+        </div>
+        <div class="card v1">
+          <div class="eyebrow">Earlier v1 proof</div>
+          <h3>Classic transaction from the first version of this repo</h3>
+          <p>
+            On 2026-12-25 the earlier code anchored one receipt hash with a classic Stellar transaction
+            (a <code>manageData</code> entry named <code>reentry_receipt</code> plus a hash memo). It is real and
+            stays on testnet. It was made by the earlier version of the code, not by this contract.
+          </p>
+          <dl class="facts">
+            <dt>Transaction</dt>
+            <dd><a id="v1-tx" target="_blank" rel="noopener"></a></dd>
+            <dt>Receipt hash</dt>
+            <dd><code id="v1-hash"></code></dd>
+            <dt>Record</dt>
+            <dd><code>proofs/v1-2026-12-25.json</code> in the repo</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          Built by James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.
+        </p>
+        <p class="muted small">
+          Demo data is fictional. Not legal advice. Testnet only. MIT license.
+          <a href="https://github.com/ezduzit501/reentry-receipts-stellar" target="_blank" rel="noopener">Source</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,6 @@
-# Reentry Receipts submission copy
+# Reentry Receipts: DoraHacks submission text
 
-Status: Submitted. DoraHacks build 57480
+DoraHacks build 57480. Stellar Hacks: Full Orbit.
 
 ## Name
 
@@ -12,54 +12,73 @@ Proof without handing over the file.
 
 ## Short description
 
-Reentry Receipts keeps the private document off chain and anchors only a SHA-256 hash on Stellar testnet. A participant can share the proof. A verifier can recompute the hash from the document the participant chooses to reveal.
+A Soroban attestation registry for reentry milestones. The office that wrote a document anchors its SHA-256
+hash on Stellar, co-signed by the participant. A verifier checks the one file the participant shares, in the
+browser, and gets Valid, Mismatch, Revoked, Expired or Issuer suspended.
+
+## Who it is for
+
+People on probation, parole or supervised release and people coming home, who prove the same check-ins,
+classes, treatment, work search and jobs to several offices. The programs, employers and offices that issue
+those documents. The housing offices, employers and caseworkers who need to check one fact.
 
 ## Problem
 
-People on supervision or rebuilding after incarceration often must prove check-ins, classes, and work-search steps to multiple offices. Every proof request can mean handing a private document to one more desk.
+Every proof request means handing the whole document to one more desk. The document often carries far more
+than the one fact that desk needs. Paper is easy to fake and slow to check. When an issuer withdraws a document,
+nobody downstream finds out.
 
 ## Solution
 
-Reentry Receipts keeps the private document off chain and anchors only a SHA-256 hash on Stellar testnet. A participant can share the proof. A verifier can recompute the hash from the document the participant chooses to reveal. Categories: class-attendance, check-in, work-search.
+- An admin registers issuers and the categories each may attest (check-in, class, treatment, work search,
+  employment, housing).
+- `attest` needs both the issuer's and the participant's signature. No consent, no record.
+- Only a hash, a category and dates go on chain. The participant is a pseudonymous Stellar address.
+- The issuer can revoke with a reason hash. The participant can hide an entry from their packet but cannot
+  delete the issuer's record.
+- `verify(id, hash)` returns one status. `packet` pages the participant's visible milestones. `summary` gives
+  per-category counts and the current streak, for "12 check-ins in a row" proof without any file.
+- The web app has a proof wallet (timeline by category with status badges) and a verifier that hashes a dropped
+  file with SubtleCrypto. The file is never uploaded.
 
 ## How Stellar is used
 
-The private record stays off chain. The app hashes subject ID, category, timestamp, and record text with SHA-256 (`src/receipt.js`), then anchors only that hash on Stellar testnet with a ManageData entry named `reentry_receipt` and a hash memo (`src/demo-testnet.js`). A verifier recomputes the hash from the record the owner chooses to reveal. No personal data or document text is stored on chain. There is no Soroban contract in this build, and none is claimed.
+Soroban contract in Rust on soroban-sdk 30.1.0 with a constructor, two-party `require_auth` on `attest`,
+17 typed errors, typed events on every state change, TTL bumps and bounded reads. The deploy script uses
+`@stellar/stellar-sdk` 15 and signs the participant's Soroban auth entry with `authorizeEntry`. The web app
+reads state through Soroban RPC simulation, read-only.
 
-## Proof
+## Testnet proof
 
-- Network: Stellar testnet
-- Category: `class-attendance`
-- Issued at: `2026-12-25T18:13:35.404Z`
-- Receipt hash: `994e57942afb65af5a65b406ffc6ed7572f44ca3cf38f576fcc9badf74967ce2`
-- Issuer: `GCC5CAUFAQ4QK3TKUMEO5T5NVLMOTP7MJ3DQBDAKYUKIN5MOVLIPPIS2` (https://stellar.expert/explorer/testnet/account/GCC5CAUFAQ4QK3TKUMEO5T5NVLMOTP7MJ3DQBDAKYUKIN5MOVLIPPIS2)
-- Transaction: `6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0` (https://stellar.expert/explorer/testnet/tx/6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0)
+- New contract `reentry-attest`: Contract ID: pending deploy. Transaction hashes: pending deploy. They will be
+  in `deployments/testnet.json` after `node scripts/deploy-and-seed.mjs` or the Deploy testnet workflow runs.
+- Earlier v1 proof, made by the earlier version of this code (classic `manageData` transaction, not a Soroban
+  call): `6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0`
+  https://stellar.expert/explorer/testnet/tx/6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0
 
-## Judge quickstart
+## How to run
 
 ```bash
-npm install
+cargo test
 npm test
-npm start
-# open http://localhost:4173
+npm start            # http://localhost:4173
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs   # deploy your own copy
 ```
 
-Create a receipt hash on the page, paste it into the verify box, change one character in the record, and create again to see the mismatch. Then open the transaction link above. Note: `npm run demo` anchors a fresh hash from a new Friendbot-funded testnet account and overwrites `proof.json`, so verify the committed proof first.
-
-## 60 second video script
-
-0:00 to 0:10. "Proof without handing over the file. People on supervision or rebuilding after incarceration often must prove check-ins, classes, and work-search steps to multiple offices. Every proof request can mean handing a private document to one more desk."
-0:10 to 0:30. Show the page. Create a receipt hash. Point out the record text never leaves the browser in this step.
-0:30 to 0:45. Paste the hash into the verify box, change one character, create again, show the no match verdict.
-0:45 to 0:60. Open the Stellar Expert transaction. Show the hash memo and the `reentry_receipt` entry. Close with the honest scope line below.
+Environment variables: none required.
 
 ## Honest scope
 
-Working testnet proof of concept built during Stellar Hacks: Full Orbit by James Hensley, Reclaimed Ventures. Sponsor countersignature, production identity, and mainnet deployment are not claimed.
+Real: contract, 26 contract tests, committed wasm and hash, deploy and seed script, web app, simulation that
+mirrors the contract rules with its own tests, and the v1 transaction. Simulated: the web app runs the contract
+rules locally on fictional data until a deployment record exists. Not done: the new contract is not deployed yet,
+no real issuer has signed on, no wallet flow in the browser, no mainnet, the demo admin is a single key.
+All demo data is fictional. Not legal advice.
 
-## Still needed before submitting or updating
+## Builder
 
-- Public repo URL pasted into the submission form (no repo URL is recorded in this folder).
-- Live demo URL, or a clear note that judges run it locally with the quickstart above.
-- 60 second video recorded from the script above.
-- Logo from `public/logo.png` where present.
+James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.
+
+## Repository
+
+https://github.com/ezduzit501/reentry-receipts-stellar

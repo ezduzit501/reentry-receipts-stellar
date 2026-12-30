@@ -1,0 +1,13 @@
+FICTIONAL DEMO DOCUMENT. Not a real record. Every name, office and number is made up.
+
+District 4 Supervision Office (fictional)
+Check-in record
+
+Receipt number: D4-CI-90671
+Participant: R-7 (pseudonymous)
+Date: 2026-12-01
+Type: In-person check-in
+Result: Reported as scheduled.
+Notes: Reported an employment offer. Next check-in in two weeks.
+
+Officer initials: K.M. (fictional)
