@@ -69,7 +69,7 @@ Environment variables: none required.
 
 ## Honest scope
 
-Real: contract, 26 contract tests, committed wasm and hash, deploy and seed script, web app, simulation that
+Real: contract, 28 contract tests, committed wasm and hash, deploy and seed script, web app, simulation that
 mirrors the contract rules with its own tests, and the v1 transaction. Simulated: the web app runs the contract
 rules locally on fictional data until a deployment record exists. Not done: the new contract is not deployed yet,
 no real issuer has signed on, no wallet flow in the browser, no mainnet, the demo admin is a single key.

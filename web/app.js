@@ -36,9 +36,12 @@ import {
 
 const RPC_URL_DEFAULT = "https://soroban-testnet.stellar.org";
 const EXPLORER = "https://stellar.expert/explorer/testnet";
+// Tried in order. The UMD bundle is the browser build the SDK documents; the
+// ES module builds are fallbacks.
 const SDK_SOURCES = [
-  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm",
-  "https://esm.sh/@stellar/stellar-sdk@15",
+  { type: "umd", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/dist/stellar-sdk.min.js" },
+  { type: "esm", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm" },
+  { type: "esm", url: "https://esm.sh/@stellar/stellar-sdk@15" },
 ];
 const V1_PROOF = {
   txHash: "6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0",
@@ -123,13 +126,33 @@ async function simSource() {
   };
 }
 
+function loadScript(url) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = url;
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.onload = resolve;
+    s.onerror = () => reject(new Error(`could not load ${url}`));
+    document.head.append(s);
+  });
+}
+
+const isSdk = (m) => !!(m && m.rpc && m.rpc.Server && m.Contract && m.scValToNative);
+
 async function loadSdk() {
   let last;
-  for (const url of SDK_SOURCES) {
+  for (const src of SDK_SOURCES) {
     try {
-      const mod = await import(url);
-      const sdk = mod.rpc ? mod : mod.default;
-      if (sdk && sdk.rpc && sdk.Contract && sdk.scValToNative) return sdk;
+      let sdk;
+      if (src.type === "umd") {
+        if (!window.StellarSdk) await loadScript(src.url);
+        sdk = window.StellarSdk;
+      } else {
+        sdk = await import(src.url);
+      }
+      if (sdk && !isSdk(sdk) && sdk.default) sdk = sdk.default;
+      if (isSdk(sdk)) return sdk;
     } catch (e) {
       last = e;
     }
@@ -143,10 +166,12 @@ async function liveSource(dep) {
   const server = new sdk.rpc.Server(dep.rpcUrl || RPC_URL_DEFAULT);
   const passphrase = dep.networkPassphrase || sdk.Networks.TESTNET;
   const contract = new sdk.Contract(dep.contractId);
+  const readSource = /^G[A-Z2-7]{55}$/.test(dep.admin || "") ? dep.admin : sdk.Keypair.random().publicKey();
 
   async function read(method, ...args) {
-    // Simulation only. A random source account is fine for a read.
-    const source = new sdk.Account(sdk.Keypair.random().publicKey(), "0");
+    // Simulation only, never signed or sent. The demo admin account exists
+    // on testnet, so it makes a safe source; a random key is the fallback.
+    const source = new sdk.Account(readSource, "0");
     const tx = new sdk.TransactionBuilder(source, { fee: sdk.BASE_FEE, networkPassphrase: passphrase })
       .addOperation(contract.call(method, ...args))
       .setTimeout(30)
@@ -449,7 +474,7 @@ function renderResult(r, name) {
   box.append(
     h("div", { class: "eyebrow" }, "Result"),
     h("div", { class: "verdict" }, badge(r.status), name ? h("span", { class: "muted small" }, name) : null),
-    h("p", {}, STATUS_TEXT[r.status] || ""),
+    h("p", {}, r.status === "NotFound" && r.id != null ? `No attestation has ID ${r.id}.` : STATUS_TEXT[r.status] || ""),
   );
   const v = r.view;
   if (v) {

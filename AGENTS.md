@@ -8,10 +8,10 @@ Never add secrets, seed phrases or private keys to this repo.
 ```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
-cargo test                      # 26 contract tests
+cargo test                      # 28 contract tests
 sha256sum -c artifacts/SHA256SUMS
 npm ci --prefix scripts         # deploy script deps, also used by one test
-npm test                        # 18 node --test tests
+npm test                        # 23 node --test tests
 npm start                       # http://localhost:4173 (serves web/)
 ```
 

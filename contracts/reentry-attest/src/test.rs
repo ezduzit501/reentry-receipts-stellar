@@ -108,6 +108,15 @@ fn mock(
     }]);
 }
 
+/// A call that failed because a required signature was missing: the host
+/// aborts, so it is never a contract `Error`.
+fn assert_auth_failure<T: core::fmt::Debug, E: core::fmt::Debug>(r: Result<T, Result<Error, E>>) {
+    assert!(
+        matches!(r, Err(Err(_))),
+        "expected an auth failure, got {r:?}"
+    );
+}
+
 // ---------------------------------------------------------------- setup and admin
 
 #[test]
@@ -174,7 +183,7 @@ fn register_issuer_requires_admin_signature() {
     let r = st
         .client
         .try_register_issuer(&newcomer, &name, &IssuerKind::SupervisionOffice, &cats);
-    assert!(r.is_err());
+    assert_auth_failure(r);
     assert_eq!(st.client.issuer_count(), 3);
 }
 
@@ -279,7 +288,7 @@ fn set_admin_needs_both_signatures() {
     // Only the current admin signs: the new admin's signature is missing.
     let args: soroban_sdk::Vec<Val> = (next.clone(),).into_val(&st.env);
     mock(&st.env, &st.admin, &st.contract, "set_admin", args);
-    assert!(st.client.try_set_admin(&next).is_err());
+    assert_auth_failure(st.client.try_set_admin(&next));
     assert_eq!(st.client.admin(), st.admin);
 
     st.env.mock_all_auths();
@@ -358,7 +367,7 @@ fn attest_without_subject_consent_fails() {
         &h(&st.env, 3),
         &None,
     );
-    assert!(r.is_err());
+    assert_auth_failure(r);
     assert_eq!(st.client.count(), 0);
     assert_eq!(st.client.subject_count(&st.subject), 0);
 }
@@ -384,7 +393,7 @@ fn attest_without_issuer_signature_fails() {
         &h(&st.env, 3),
         &None,
     );
-    assert!(r.is_err());
+    assert_auth_failure(r);
     assert_eq!(st.client.count(), 0);
 }
 
@@ -576,7 +585,7 @@ fn only_the_writing_issuer_can_revoke() {
     let args: soroban_sdk::Vec<Val> = (id, h(&st.env, 0xEE)).into_val(&st.env);
     for wrong in [&st.office, &st.subject, &st.admin] {
         mock(&st.env, wrong, &st.contract, "revoke", args.clone());
-        assert!(st.client.try_revoke(&id, &h(&st.env, 0xEE)).is_err());
+        assert_auth_failure(st.client.try_revoke(&id, &h(&st.env, 0xEE)));
     }
     assert!(!st.client.get(&id).attestation.revoked);
 }
@@ -589,6 +598,13 @@ fn subject_hides_and_unhides_without_touching_the_record() {
 
     st.client.set_hidden(&a, &true);
     assert_eq!(st.env.auths()[0].0, st.subject);
+    let last = st.env.events().all().events().last().unwrap().clone();
+    let expected = VisibilityEvent {
+        id: a,
+        subject: st.subject.clone(),
+        hidden: true,
+    };
+    assert_eq!(last, expected.to_xdr(&st.env, &st.contract));
     let page = st.client.packet(&st.subject, &None, &0, &20);
     assert_eq!(page.items.len(), 1);
     assert_eq!(page.items.get_unchecked(0).attestation.id, b);
@@ -619,7 +635,7 @@ fn only_the_subject_can_hide() {
     let args: soroban_sdk::Vec<Val> = (id, true).into_val(&st.env);
     for wrong in [&st.program, &st.admin] {
         mock(&st.env, wrong, &st.contract, "set_hidden", args.clone());
-        assert!(st.client.try_set_hidden(&id, &true).is_err());
+        assert_auth_failure(st.client.try_set_hidden(&id, &true));
     }
     assert!(!st.client.get(&id).attestation.hidden);
 }
@@ -633,6 +649,13 @@ fn suspended_issuer_cannot_attest_and_its_records_read_suspended() {
     st.env.ledger().set_timestamp(START + 2 * DAY);
     st.client.suspend_issuer(&st.office, &h(&st.env, 0x51));
     assert_eq!(st.env.auths()[0].0, st.admin);
+    let last = st.env.events().all().events().last().unwrap().clone();
+    let expected = IssuerSuspendedEvent {
+        issuer: st.office.clone(),
+        reason_hash: h(&st.env, 0x51),
+        at: START + 2 * DAY,
+    };
+    assert_eq!(last, expected.to_xdr(&st.env, &st.contract));
 
     let rec = st.client.issuer(&st.office);
     assert!(!rec.active);
@@ -688,10 +711,7 @@ fn suspend_requires_admin_signature() {
     let st = setup();
     let args: soroban_sdk::Vec<Val> = (st.office.clone(), h(&st.env, 1)).into_val(&st.env);
     mock(&st.env, &st.program, &st.contract, "suspend_issuer", args);
-    assert!(st
-        .client
-        .try_suspend_issuer(&st.office, &h(&st.env, 1))
-        .is_err());
+    assert_auth_failure(st.client.try_suspend_issuer(&st.office, &h(&st.env, 1)));
     assert!(st.client.issuer(&st.office).active);
 
     st.env.mock_all_auths();
@@ -823,6 +843,50 @@ fn summary_breaks_streak_on_suspended_issuer_and_truncates() {
     let check = sum.categories.get_unchecked(Category::CheckIn as u32);
     assert_eq!(check.valid, SUMMARY_SCAN - 1);
     assert_eq!(check.streak, 0);
+}
+
+#[test]
+fn subject_list_is_capped() {
+    let st = setup();
+    st.env.cost_estimate().budget().reset_unlimited();
+    for n in 0..MAX_PER_SUBJECT {
+        attest(&st, &st.office, Category::CheckIn, &hn(&st.env, n));
+    }
+    assert_eq!(st.client.subject_count(&st.subject), MAX_PER_SUBJECT);
+    assert_eq!(
+        st.client.try_attest(
+            &st.office,
+            &st.subject,
+            &Category::CheckIn,
+            &h(&st.env, 0x01),
+            &None
+        ),
+        Err(Ok(Error::SubjectLimitReached))
+    );
+    // Another participant is not affected.
+    let other = Address::generate(&st.env);
+    st.client.attest(
+        &st.office,
+        &other,
+        &Category::CheckIn,
+        &h(&st.env, 0x01),
+        &None,
+    );
+}
+
+#[test]
+fn page_limits_are_clamped() {
+    let st = setup();
+    // limit 0 still returns one item; limits above 20 return 20.
+    assert_eq!(st.client.issuers(&0, &0).len(), 1);
+    assert_eq!(st.client.issuers(&0, &1000).len(), 3);
+    assert_eq!(st.client.issuers(&3, &5).len(), 0);
+    attest(&st, &st.office, Category::CheckIn, &h(&st.env, 1));
+    attest(&st, &st.office, Category::CheckIn, &h(&st.env, 2));
+    let p = st.client.packet(&st.subject, &None, &0, &0);
+    assert_eq!(p.items.len(), 1);
+    assert_eq!(p.next, 1);
+    assert!(!p.done);
 }
 
 // ---------------------------------------------------------------- full story

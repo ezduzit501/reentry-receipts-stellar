@@ -117,13 +117,15 @@ Design notes:
 Environment variables: none required. Testnet only. No secrets are needed or stored.
 
 ```bash
-cargo test          # 26 contract tests, including one that runs the committed wasm
-npm test            # 18 node --test tests: simulation, demo files, normalizer, wasm spec
-npm start           # serves web/ at http://localhost:4173
+cargo test          # 28 contract tests, including one that runs the committed wasm
+npm test            # 23 node --test tests: simulation, demo files, normalizer, wasm spec, app
+npm start           # serves web/ at http://localhost:4173 (python3; or: npx --yes serve web -l 4173)
 ```
 
-`npm test` includes a check that the deploy script's arguments match the committed wasm's own contract spec. It
-needs `npm ci --prefix scripts` first and is skipped with a message otherwise.
+`npm test` also boots the web app in Node (a tiny DOM stand-in) in both modes. The live-mode test answers RPC
+simulations from the JavaScript model and encodes them with the committed wasm's own contract spec, and another
+test checks the deploy script's arguments against that spec. Those two need `npm ci --prefix scripts` first and
+are skipped with a message otherwise.
 
 The web app opens in **simulation mode** with fictional data until `web/deployment.json` exists. Open the
 **Verify a file** tab, download a sample file from the list, and drop it on the box. Then try the edited offer
@@ -139,7 +141,8 @@ The script makes fresh friendbot-funded throwaway accounts (admin, six fictional
 uploads `artifacts/reentry_attest.wasm`, deploys it, registers the issuers, writes 11 attestations each co-signed
 by the participant, then hides one, revokes one, suspends one issuer and waits for one to expire. It reads every
 status back and writes `deployments/testnet.json` and `web/deployment.json` with the contract ID, wasm hash and
-every transaction hash with its stellar.expert link. It never writes or prints a secret key. The same steps run
+every transaction hash with its stellar.expert link. It never writes or prints a secret key. It needs testnet on
+protocol 30 or later (soroban-sdk 30) and stops with a clear message otherwise. The same steps run
 from GitHub Actions with the **Deploy testnet** workflow (manual trigger).
 
 Rebuild the wasm (soroban-sdk 30 builds go through the Stellar CLI):
@@ -150,11 +153,14 @@ stellar contract build --package reentry-attest
 sha256sum target/wasm32v1-none/release/reentry_attest.wasm   # compare with artifacts/SHA256SUMS
 ```
 
+The committed wasm was built with stellar-cli 30.1.0 and rustc 1.100.1. Another toolchain can produce a
+different hash. CI checks the committed file against `artifacts/SHA256SUMS` and runs it in a test.
+
 ## Testnet proof
 
 **New contract (`reentry-attest`): pending deploy.** It has not been deployed from the build sandbox, which
 cannot reach testnet. When the deploy script or workflow runs, the contract ID and every transaction hash land in
-[`deployments/testnet.json`](deployments/testnet.json) and the app switches to live mode. No contract ID or
+`deployments/testnet.json` (see [`deployments/`](deployments/)) and the app switches to live mode. No contract ID or
 transaction hash for the new contract is claimed until that file exists.
 
 **Earlier v1 proof (real, made by the earlier version of this code).** On 2026-12-25 the first version of this
@@ -180,7 +186,7 @@ has been removed. Record: [`proofs/v1-2026-12-25.json`](proofs/v1-2026-12-25.jso
 
 ## Honest scope
 
-- **Real:** the Soroban contract and its 26 tests, the committed wasm and its SHA-256, the deploy and seed script,
+- **Real:** the Soroban contract and its 28 tests, the committed wasm and its SHA-256, the deploy and seed script,
   the web app, the simulation that mirrors the contract rules and its tests, and the v1 classic transaction above.
 - **Simulated:** until a deployment record exists, the web app runs the contract rules locally on fictional data.
   Every issuer, participant, document and reason in the demo is fictional.
@@ -195,7 +201,7 @@ has been removed. Record: [`proofs/v1-2026-12-25.json`](proofs/v1-2026-12-25.jso
 
 ```
 contracts/reentry-attest/src/lib.rs    Contract: types, errors, events, storage, all functions
-contracts/reentry-attest/src/test.rs   26 tests: auth, errors, edge cases, full story, wasm smoke test
+contracts/reentry-attest/src/test.rs   28 tests: auth, errors, edge cases, full story, wasm smoke test
 artifacts/reentry_attest.wasm          Release build, hash in artifacts/SHA256SUMS
 scripts/deploy-and-seed.mjs            Testnet deploy and fictional seed, writes deployment records
 scripts/hash-demo-docs.mjs             Regenerates web/demo-hashes.js
@@ -203,7 +209,7 @@ web/index.html, app.js, styles.css     Static app: proof wallet, verifier, issue
 web/sim.js                             Contract rules in JavaScript, plus the fictional demo story
 web/normalize.js                       Maps contract return values to the app's shapes
 web/demo-docs/                         Fictional sample documents for the verifier
-test/                                  node --test suites
+test/                                  node --test suites (sim, normalizer, wasm spec, app in both modes)
 proofs/v1-2026-12-25.json              Earlier v1 proof (classic transaction)
 .github/workflows/                     CI, and the manual testnet deploy
 ```
