@@ -122,6 +122,9 @@ npm test            # 23 node --test tests: simulation, demo files, normalizer, 
 npm start           # serves web/ at http://localhost:4173 (python3; or: npx --yes serve web -l 4173)
 ```
 
+**Deploy from GitHub, no local setup:** open this repo's **Actions** tab, pick **Deploy to testnet**, press **Run workflow**. It runs `scripts/deploy-and-seed.mjs` on GitHub's machines with fresh throwaway testnet accounts and commits `deployments/testnet.json` and `web/deployment.json` back to `main`.
+
+
 `npm test` also boots the web app in Node (a tiny DOM stand-in) in both modes. The live-mode test answers RPC
 simulations from the JavaScript model and encodes them with the committed wasm's own contract spec, and another
 test checks the deploy script's arguments against that spec. Those two need `npm ci --prefix scripts` first and
