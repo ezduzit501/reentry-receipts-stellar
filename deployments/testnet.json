@@ -1,0 +1,396 @@
+{
+  "project": "Reentry Receipts (reentry-attest)",
+  "note": "Seeded with fictional demo data. Every name, office and document is made up.",
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "sorobanSdk": "30.1.0",
+  "contractId": "CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77",
+  "wasmFile": "artifacts/reentry_attest.wasm",
+  "wasmSha256": "f8ff9d96b687586cf788faeeb3411aec362fea5fd8efa76df140c26e589b5fff",
+  "deployedAt": "2026-12-31T14:52:35.150Z",
+  "admin": "GBGJ3M7G3QBEUYJTXF6X4VHEETF7LVPXR5UPY7KIZXOBN4BSCUD7R4AP",
+  "subject": {
+    "label": "Participant R-7 (fictional)",
+    "address": "GBX35GO3G3ASAQ2H6PAJSLHDJGKY5SO3FXUI6MLKB5SLFHP7GN5W4CMP"
+  },
+  "issuers": [
+    {
+      "key": "office",
+      "name": "District 4 Supervision Office (fictional)",
+      "kind": "SupervisionOffice",
+      "categories": [
+        "CheckIn"
+      ],
+      "address": "GAY3TBMAWM6KM45S7JPT4WKBC3VNYSSCQPDTEMXU3AKYKT42YZMMMQ3T"
+    },
+    {
+      "key": "program",
+      "name": "Second Step Reentry Program (fictional)",
+      "kind": "Program",
+      "categories": [
+        "Class",
+        "CheckIn"
+      ],
+      "address": "GD2HBRSR7EXJVEQ6AL3N6L2UR4EASI6WERJGCS6VAX42WIDAC2SRUZHW"
+    },
+    {
+      "key": "clinic",
+      "name": "Northgate Recovery Clinic (fictional)",
+      "kind": "TreatmentProvider",
+      "categories": [
+        "Treatment"
+      ],
+      "address": "GCXA4QU2DQROEZFGEUQWIO5UULHM34PFHUPVUGZIIDNJWWNLEKPO2HRY"
+    },
+    {
+      "key": "workforce",
+      "name": "Eastside Workforce Center (fictional)",
+      "kind": "Program",
+      "categories": [
+        "WorkSearch"
+      ],
+      "address": "GBA7NUBH6CVP5MXFUGYOZZVGHLOZMZ2KNRLERNQHKHSD2RDY3FXBD77U"
+    },
+    {
+      "key": "employer",
+      "name": "Riverside Fabrication (fictional)",
+      "kind": "Employer",
+      "categories": [
+        "Employment"
+      ],
+      "address": "GAI3TFPYOTWZMQ5Y76BN2E6ABARY2D3O6P4KARCYBJYVCE24VZGZ6JY3"
+    },
+    {
+      "key": "housing",
+      "name": "Hilltop Transitional Housing (fictional)",
+      "kind": "HousingProvider",
+      "categories": [
+        "Housing"
+      ],
+      "address": "GBHGH4I5M2DSGLPMMVKTMRNBE63Z2V74YAFLIQ4POCOAAPSAWGLCW3BQ"
+    }
+  ],
+  "attestations": [
+    {
+      "id": 1,
+      "file": "checkin-2026-10-06.txt",
+      "label": "Check-in, Oct 6",
+      "category": "CheckIn",
+      "issuer": "office",
+      "docSha256": "6725332f037ed3af0d5bc88cadf863a6985c88897cdfa5dd0017c58d2562d2ac",
+      "txHash": "7f038b237358be58155185a8be2517610f6b860a1df87a4d16e74178f586575a",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/7f038b237358be58155185a8be2517610f6b860a1df87a4d16e74178f586575a"
+    },
+    {
+      "id": 2,
+      "file": "checkin-2026-10-20.txt",
+      "label": "Check-in, Oct 20",
+      "category": "CheckIn",
+      "issuer": "office",
+      "docSha256": "5b91475a1144d20df992374b75a10ffb945a1ad9aa712851fe49d7d560dc7937",
+      "txHash": "2625ddb8d4f68b41676d96d5ac7efe0d677730f27c7b8f64c28d068a0b2e0185",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/2625ddb8d4f68b41676d96d5ac7efe0d677730f27c7b8f64c28d068a0b2e0185"
+    },
+    {
+      "id": 3,
+      "file": "checkin-2026-11-03.txt",
+      "label": "Check-in, Nov 3",
+      "category": "CheckIn",
+      "issuer": "office",
+      "docSha256": "9162351de8ab908f32b1145197cdae2fdb187b34254a32b356e2b3d44b06684a",
+      "txHash": "2e0b0947c9b1590d4de620f916de9bd7a622be5ead483e0ce071c20ddef258ed",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/2e0b0947c9b1590d4de620f916de9bd7a622be5ead483e0ce071c20ddef258ed"
+    },
+    {
+      "id": 4,
+      "file": "checkin-2026-11-17.txt",
+      "label": "Check-in, Nov 17",
+      "category": "CheckIn",
+      "issuer": "office",
+      "docSha256": "7949126c82683210474891077a4d8fc8dbe3f037733f4aa5bae545c807eb9181",
+      "txHash": "71779d85a0b3662e383078d5d665a163cac6b9050bd13cc1ba278c6afb24918a",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/71779d85a0b3662e383078d5d665a163cac6b9050bd13cc1ba278c6afb24918a"
+    },
+    {
+      "id": 5,
+      "file": "checkin-2026-12-01.txt",
+      "label": "Check-in, Dec 1",
+      "category": "CheckIn",
+      "issuer": "office",
+      "docSha256": "b6ddc100cfe3f00c1c0bb37bacf9def859d6d73398e4c4ffd45ca1f47cf76318",
+      "txHash": "099f5eaa5e9e0de7ea48e40085354d80928c1493c0b6dae2b526b55c9394c40c",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/099f5eaa5e9e0de7ea48e40085354d80928c1493c0b6dae2b526b55c9394c40c"
+    },
+    {
+      "id": 6,
+      "file": "class-job-readiness.txt",
+      "label": "Job readiness class certificate",
+      "category": "Class",
+      "issuer": "program",
+      "docSha256": "333f7fa833b7a3256d2377aa5146a8508492918115ecc183790cae831a08986e",
+      "txHash": "0e375166bca90b3736869f3ce463348702c02b320ceb61051903e1128938ecfd",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/0e375166bca90b3736869f3ce463348702c02b320ceb61051903e1128938ecfd"
+    },
+    {
+      "id": 7,
+      "file": "class-financial-basics.txt",
+      "label": "Financial basics class certificate",
+      "category": "Class",
+      "issuer": "program",
+      "docSha256": "25ffaf42bf6a037a3a763701b874620c8afd413cd2e7f10a469d51c118fdc056",
+      "txHash": "9796107c58309ab54cd474f081a875600fed28160e0d055161ab491c68c1cffb",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/9796107c58309ab54cd474f081a875600fed28160e0d055161ab491c68c1cffb"
+    },
+    {
+      "id": 8,
+      "file": "treatment-sessions-q4.txt",
+      "label": "Treatment attendance letter",
+      "category": "Treatment",
+      "issuer": "clinic",
+      "docSha256": "8f67804a772df804b75a1577562ec50ed4f8b7ec639e6405508fbee7e93bc82b",
+      "txHash": "01bf537c23e2f2e2ddda94a0542e0c9c5a3ff6053e81c1fc14d8633c63f2cb91",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/01bf537c23e2f2e2ddda94a0542e0c9c5a3ff6053e81c1fc14d8633c63f2cb91"
+    },
+    {
+      "id": 9,
+      "file": "work-search-log-oct.txt",
+      "label": "Work search log, October",
+      "category": "WorkSearch",
+      "issuer": "workforce",
+      "docSha256": "7977d7bc8e6ecca25dd75b4bbe09f2a612519c17a74274cb15a1d47c1bb0e39d",
+      "txHash": "4a1b51e583f9ba99a41012fb951a4f9ad770ad3c984bf7206434ab04b429b358",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/4a1b51e583f9ba99a41012fb951a4f9ad770ad3c984bf7206434ab04b429b358"
+    },
+    {
+      "id": 10,
+      "file": "employment-offer-letter.txt",
+      "label": "Employment offer letter",
+      "category": "Employment",
+      "issuer": "employer",
+      "docSha256": "1ba3baf85ea58ca5ce6a11859870d48d64c1d5c046df84a10184ce5b5bbf18c5",
+      "txHash": "283bdfa1b3e31be607f413ad74786799b88df6b02ca62f7eda3b55d7dfc429be",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/283bdfa1b3e31be607f413ad74786799b88df6b02ca62f7eda3b55d7dfc429be"
+    },
+    {
+      "id": 11,
+      "file": "housing-residency-letter.txt",
+      "label": "Housing residency letter",
+      "category": "Housing",
+      "issuer": "housing",
+      "docSha256": "ead8ad4736c09e3a43e3f5d4457ae541ca61ce58aad938e950bcb043a76dd0c0",
+      "txHash": "67c63f50258518705c63a57135a3f126a3a1a7603951035162df847964f40787",
+      "txUrl": "https://stellar.expert/explorer/testnet/tx/67c63f50258518705c63a57135a3f126a3a1a7603951035162df847964f40787"
+    }
+  ],
+  "seedCheck": [
+    {
+      "id": 1,
+      "file": "checkin-2026-10-06.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 2,
+      "file": "checkin-2026-10-20.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 3,
+      "file": "checkin-2026-11-03.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 4,
+      "file": "checkin-2026-11-17.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 5,
+      "file": "checkin-2026-12-01.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 6,
+      "file": "class-job-readiness.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 7,
+      "file": "class-financial-basics.txt",
+      "expected": "Revoked",
+      "observed": "Revoked"
+    },
+    {
+      "id": 8,
+      "file": "treatment-sessions-q4.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 9,
+      "file": "work-search-log-oct.txt",
+      "expected": "Expired",
+      "observed": "Expired"
+    },
+    {
+      "id": 10,
+      "file": "employment-offer-letter.txt",
+      "expected": "Valid",
+      "observed": "Valid"
+    },
+    {
+      "id": 11,
+      "file": "housing-residency-letter.txt",
+      "expected": "IssuerSuspended",
+      "observed": "IssuerSuspended"
+    },
+    {
+      "id": 10,
+      "file": "employment-offer-letter-EDITED.txt",
+      "expected": "Mismatch",
+      "observed": "Mismatch"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "942d5f966ffeb1a609f6978f35800ae403b6590f13d826c0c208bed7e2222209",
+      "url": "https://stellar.expert/explorer/testnet/tx/942d5f966ffeb1a609f6978f35800ae403b6590f13d826c0c208bed7e2222209",
+      "ledger": 6540982
+    },
+    {
+      "label": "deploy contract (admin set by constructor)",
+      "hash": "953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4",
+      "url": "https://stellar.expert/explorer/testnet/tx/953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4",
+      "ledger": 6540983
+    },
+    {
+      "label": "admin registers issuer: District 4 Supervision Office (fictional)",
+      "hash": "ed77c96c90468c49855f208c666337e30a44e7566c4541f864e2b551f80fd94f",
+      "url": "https://stellar.expert/explorer/testnet/tx/ed77c96c90468c49855f208c666337e30a44e7566c4541f864e2b551f80fd94f",
+      "ledger": 6540984
+    },
+    {
+      "label": "admin registers issuer: Second Step Reentry Program (fictional)",
+      "hash": "833e401558b969d11c9e6d005edb88d01b79604d7280d3ef0d30cc65881f99ff",
+      "url": "https://stellar.expert/explorer/testnet/tx/833e401558b969d11c9e6d005edb88d01b79604d7280d3ef0d30cc65881f99ff",
+      "ledger": 6540985
+    },
+    {
+      "label": "admin registers issuer: Northgate Recovery Clinic (fictional)",
+      "hash": "87110b57af4224c62b8585864a321a4c503c347e39896eac1d901f3501f515f8",
+      "url": "https://stellar.expert/explorer/testnet/tx/87110b57af4224c62b8585864a321a4c503c347e39896eac1d901f3501f515f8",
+      "ledger": 6540986
+    },
+    {
+      "label": "admin registers issuer: Eastside Workforce Center (fictional)",
+      "hash": "e9484bab699aee4479fc1d9516eef39366bed7dbbe5e5bb574aa93e6e7cd3f66",
+      "url": "https://stellar.expert/explorer/testnet/tx/e9484bab699aee4479fc1d9516eef39366bed7dbbe5e5bb574aa93e6e7cd3f66",
+      "ledger": 6540987
+    },
+    {
+      "label": "admin registers issuer: Riverside Fabrication (fictional)",
+      "hash": "e36bf2a5e7e41a0ed39e87760c836635ad5a01d3a6578fcb13e851229ab4fad1",
+      "url": "https://stellar.expert/explorer/testnet/tx/e36bf2a5e7e41a0ed39e87760c836635ad5a01d3a6578fcb13e851229ab4fad1",
+      "ledger": 6540988
+    },
+    {
+      "label": "admin registers issuer: Hilltop Transitional Housing (fictional)",
+      "hash": "60b030e8e20021109b577e04aa68c7c7a94b97b23363f333a65ad92ca0ac0ae2",
+      "url": "https://stellar.expert/explorer/testnet/tx/60b030e8e20021109b577e04aa68c7c7a94b97b23363f333a65ad92ca0ac0ae2",
+      "ledger": 6540989
+    },
+    {
+      "label": "attest #1: Check-in, Oct 6 (issuer + subject sign)",
+      "hash": "7f038b237358be58155185a8be2517610f6b860a1df87a4d16e74178f586575a",
+      "url": "https://stellar.expert/explorer/testnet/tx/7f038b237358be58155185a8be2517610f6b860a1df87a4d16e74178f586575a",
+      "ledger": 6540990
+    },
+    {
+      "label": "attest #2: Check-in, Oct 20 (issuer + subject sign)",
+      "hash": "2625ddb8d4f68b41676d96d5ac7efe0d677730f27c7b8f64c28d068a0b2e0185",
+      "url": "https://stellar.expert/explorer/testnet/tx/2625ddb8d4f68b41676d96d5ac7efe0d677730f27c7b8f64c28d068a0b2e0185",
+      "ledger": 6540991
+    },
+    {
+      "label": "attest #3: Check-in, Nov 3 (issuer + subject sign)",
+      "hash": "2e0b0947c9b1590d4de620f916de9bd7a622be5ead483e0ce071c20ddef258ed",
+      "url": "https://stellar.expert/explorer/testnet/tx/2e0b0947c9b1590d4de620f916de9bd7a622be5ead483e0ce071c20ddef258ed",
+      "ledger": 6540993
+    },
+    {
+      "label": "attest #4: Check-in, Nov 17 (issuer + subject sign)",
+      "hash": "71779d85a0b3662e383078d5d665a163cac6b9050bd13cc1ba278c6afb24918a",
+      "url": "https://stellar.expert/explorer/testnet/tx/71779d85a0b3662e383078d5d665a163cac6b9050bd13cc1ba278c6afb24918a",
+      "ledger": 6540994
+    },
+    {
+      "label": "attest #5: Check-in, Dec 1 (issuer + subject sign)",
+      "hash": "099f5eaa5e9e0de7ea48e40085354d80928c1493c0b6dae2b526b55c9394c40c",
+      "url": "https://stellar.expert/explorer/testnet/tx/099f5eaa5e9e0de7ea48e40085354d80928c1493c0b6dae2b526b55c9394c40c",
+      "ledger": 6540995
+    },
+    {
+      "label": "attest #6: Job readiness class certificate (issuer + subject sign)",
+      "hash": "0e375166bca90b3736869f3ce463348702c02b320ceb61051903e1128938ecfd",
+      "url": "https://stellar.expert/explorer/testnet/tx/0e375166bca90b3736869f3ce463348702c02b320ceb61051903e1128938ecfd",
+      "ledger": 6540996
+    },
+    {
+      "label": "attest #7: Financial basics class certificate (issuer + subject sign)",
+      "hash": "9796107c58309ab54cd474f081a875600fed28160e0d055161ab491c68c1cffb",
+      "url": "https://stellar.expert/explorer/testnet/tx/9796107c58309ab54cd474f081a875600fed28160e0d055161ab491c68c1cffb",
+      "ledger": 6540997
+    },
+    {
+      "label": "attest #8: Treatment attendance letter (issuer + subject sign)",
+      "hash": "01bf537c23e2f2e2ddda94a0542e0c9c5a3ff6053e81c1fc14d8633c63f2cb91",
+      "url": "https://stellar.expert/explorer/testnet/tx/01bf537c23e2f2e2ddda94a0542e0c9c5a3ff6053e81c1fc14d8633c63f2cb91",
+      "ledger": 6540998
+    },
+    {
+      "label": "attest #9: Work search log, October (issuer + subject sign)",
+      "hash": "4a1b51e583f9ba99a41012fb951a4f9ad770ad3c984bf7206434ab04b429b358",
+      "url": "https://stellar.expert/explorer/testnet/tx/4a1b51e583f9ba99a41012fb951a4f9ad770ad3c984bf7206434ab04b429b358",
+      "ledger": 6540999
+    },
+    {
+      "label": "attest #10: Employment offer letter (issuer + subject sign)",
+      "hash": "283bdfa1b3e31be607f413ad74786799b88df6b02ca62f7eda3b55d7dfc429be",
+      "url": "https://stellar.expert/explorer/testnet/tx/283bdfa1b3e31be607f413ad74786799b88df6b02ca62f7eda3b55d7dfc429be",
+      "ledger": 6541000
+    },
+    {
+      "label": "attest #11: Housing residency letter (issuer + subject sign)",
+      "hash": "67c63f50258518705c63a57135a3f126a3a1a7603951035162df847964f40787",
+      "url": "https://stellar.expert/explorer/testnet/tx/67c63f50258518705c63a57135a3f126a3a1a7603951035162df847964f40787",
+      "ledger": 6541001
+    },
+    {
+      "label": "Participant hides the Nov 17 check-in from their packet",
+      "hash": "f6e070b539376655d4d105b4f3c55347a44991316c33e12ab5fd63326669305c",
+      "url": "https://stellar.expert/explorer/testnet/tx/f6e070b539376655d4d105b4f3c55347a44991316c33e12ab5fd63326669305c",
+      "ledger": 6541002
+    },
+    {
+      "label": "Program revokes the financial basics certificate",
+      "hash": "d4cb937a9cc40234547950fc5d22897a2ff5d8622c9459637aefd4be034bd492",
+      "url": "https://stellar.expert/explorer/testnet/tx/d4cb937a9cc40234547950fc5d22897a2ff5d8622c9459637aefd4be034bd492",
+      "ledger": 6541003
+    },
+    {
+      "label": "Admin suspends the housing issuer",
+      "hash": "2942c09f7606da9028d4a70f6b8f8b9509c021bacfb45bb95950415393b0917c",
+      "url": "https://stellar.expert/explorer/testnet/tx/2942c09f7606da9028d4a70f6b8f8b9509c021bacfb45bb95950415393b0917c",
+      "ledger": 6541004
+    }
+  ]
+}
