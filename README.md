@@ -110,7 +110,7 @@ Design notes:
 - **Contract constructor** sets the admin at deploy time, so there is no init call to front-run.
 - **Typed events and errors** for indexers and clear front-end messages.
 - **Soroban RPC simulation** for every read in the web app. No wallet, no signing in the browser.
-- **`@stellar/stellar-sdk` 15** in the deploy script and, loaded from a CDN, in the web app.
+- **`@stellar/stellar-sdk` 16.4** in the deploy script and, loaded from a CDN, in the web app.
 
 ## How to run
 

@@ -45,7 +45,7 @@ nobody downstream finds out.
 
 Soroban contract in Rust on soroban-sdk 30.1.0 with a constructor, two-party `require_auth` on `attest`,
 17 typed errors, typed events on every state change, TTL bumps and bounded reads. The deploy script uses
-`@stellar/stellar-sdk` 15 and signs the participant's Soroban auth entry with `authorizeEntry`. The web app
+`@stellar/stellar-sdk` 16.4 and signs the participant's Soroban auth entry with `authorizeEntry`. The web app
 reads state through Soroban RPC simulation, read-only.
 
 ## Testnet proof

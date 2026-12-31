@@ -39,9 +39,9 @@ const EXPLORER = "https://stellar.expert/explorer/testnet";
 // Tried in order. The UMD bundle is the browser build the SDK documents; the
 // ES module builds are fallbacks.
 const SDK_SOURCES = [
-  { type: "umd", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/dist/stellar-sdk.min.js" },
-  { type: "esm", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm" },
-  { type: "esm", url: "https://esm.sh/@stellar/stellar-sdk@15" },
+  { type: "umd", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/dist/stellar-sdk.min.js" },
+  { type: "esm", url: "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/+esm" },
+  { type: "esm", url: "https://esm.sh/@stellar/stellar-sdk@16.4.1" },
 ];
 const V1_PROOF = {
   txHash: "6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0",

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { installDom, settle, dropDemoFile } from "./helpers/dom.mjs";
 
-const sdkFile = new URL("../scripts/node_modules/@stellar/stellar-sdk/lib/index.js", import.meta.url);
+const sdkFile = new URL("../scripts/node_modules/@stellar/stellar-sdk/lib/esm/index.js", import.meta.url);
 const ready = existsSync(sdkFile);
 const skip = ready ? false : "run npm ci --prefix scripts first";
 

@@ -11,7 +11,7 @@ const wasmPath = new URL("../artifacts/reentry_attest.wasm", import.meta.url);
 const ready = existsSync(sdkPath) && existsSync(wasmPath);
 
 test("deploy script arguments match the wasm spec", { skip: ready ? false : "run npm ci --prefix scripts first" }, async () => {
-  const { contract, Keypair, xdr } = await import("../scripts/node_modules/@stellar/stellar-sdk/lib/index.js");
+  const { contract, Keypair, xdr } = await import("../scripts/node_modules/@stellar/stellar-sdk/lib/esm/index.js");
   const s = await import("../scripts/scval.mjs");
   const spec = contract.Spec.fromWasm(readFileSync(wasmPath));
   const a = Keypair.random().publicKey();
