@@ -33,7 +33,7 @@ stellar contract build --package reentry-attest
 
 ## Facts
 
-- New contract `reentry-attest`: pending deploy. No contract ID is claimed until `deployments/testnet.json` exists.
+- New contract `reentry-attest` contract ID: `CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77` (https://stellar.expert/explorer/testnet/contract/CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77). Deploy transaction: `953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4`. All 22 transactions are in `deployments/testnet.json`.
 - Earlier v1 proof, made by the earlier version of this code: classic testnet transaction
   `6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0`, record in `proofs/v1-2026-12-25.json`.
 - Demo data is fictional. Not legal advice.

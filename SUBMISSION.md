@@ -50,8 +50,7 @@ reads state through Soroban RPC simulation, read-only.
 
 ## Testnet proof
 
-- New contract `reentry-attest`: Contract ID: pending deploy. Transaction hashes: pending deploy. They will be
-  in `deployments/testnet.json` after `node scripts/deploy-and-seed.mjs` or the Deploy testnet workflow runs.
+- New contract `reentry-attest` contract ID: `CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77` (https://stellar.expert/explorer/testnet/contract/CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77). Deploy transaction: `953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4`. All 22 transactions are in `deployments/testnet.json`.
 - Earlier v1 proof, made by the earlier version of this code (classic `manageData` transaction, not a Soroban
   call): `6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0`
   https://stellar.expert/explorer/testnet/tx/6a77f73a6adb9be6734df66ea10b669b7214d5b1f6075f449512d18b00a8adf0
@@ -70,9 +69,8 @@ Environment variables: none required.
 ## Honest scope
 
 Real: contract, 28 contract tests, committed wasm and hash, deploy and seed script, web app, simulation that
-mirrors the contract rules with its own tests, and the v1 transaction. Simulated: the web app runs the contract
-rules locally on fictional data until a deployment record exists. Not done: the new contract is not deployed yet,
-no real issuer has signed on, no wallet flow in the browser, no mainnet, the demo admin is a single key.
+mirrors the contract rules with its own tests, and the v1 transaction. Simulated: every issuer and participant in the
+seeded demo is fictional. Not done: no real issuer has signed on, no wallet flow in the browser, no mainnet, the demo admin is a single key.
 All demo data is fictional. Not legal advice.
 
 ## Builder

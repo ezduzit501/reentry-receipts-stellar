@@ -161,10 +161,12 @@ different hash. CI checks the committed file against `artifacts/SHA256SUMS` and 
 
 ## Testnet proof
 
-**New contract (`reentry-attest`): pending deploy.** It has not been deployed from the build sandbox, which
-cannot reach testnet. When the deploy script or workflow runs, the contract ID and every transaction hash land in
-`deployments/testnet.json` (see [`deployments/`](deployments/)) and the app switches to live mode. No contract ID or
-transaction hash for the new contract is claimed until that file exists.
+**`reentry-attest` is deployed on Stellar testnet** (December 31, 2026, protocol 30, by this repo's Deploy to testnet GitHub Action).
+
+- Contract ID: `CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77` ([stellar.expert](https://stellar.expert/explorer/testnet/contract/CCHIRDY422O3JLPDYPYQMHWMTD7DTOPSZPDKFK23O2MIDEZP2OETIF77))
+- Deploy transaction: `953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4` ([stellar.expert](https://stellar.expert/explorer/testnet/tx/953b092ba10b434aeec08c924baa306b45d819b63eaa7f601b34a5058555bda4))
+- Wasm SHA-256 on chain: `f8ff9d96b687586cf788faeeb3411aec362fea5fd8efa76df140c26e589b5fff`, the same as `artifacts/SHA256SUMS`.
+- All 22 transactions (upload, deploy and demo seeding), each labeled with its explorer link: [`deployments/testnet.json`](deployments/testnet.json).
 
 **Earlier v1 proof (real, made by the earlier version of this code).** On 2026-12-25 the first version of this
 repo anchored one receipt hash with a classic Stellar transaction: a `manageData` entry named `reentry_receipt`
@@ -191,9 +193,9 @@ has been removed. Record: [`proofs/v1-2026-12-25.json`](proofs/v1-2026-12-25.jso
 
 - **Real:** the Soroban contract and its 28 tests, the committed wasm and its SHA-256, the deploy and seed script,
   the web app, the simulation that mirrors the contract rules and its tests, and the v1 classic transaction above.
-- **Simulated:** until a deployment record exists, the web app runs the contract rules locally on fictional data.
+- **Simulated:** the seeded issuers, participant and attestations are fictional. Without a network the web app runs the contract rules locally.
   Every issuer, participant, document and reason in the demo is fictional.
-- **Not done:** the new contract is not deployed yet (pending deploy). No real issuer has signed on. There is no
+- **Not done:** no real issuer has signed on. There is no
   wallet flow in the web app for issuers or participants; attestations are written by the script. No mainnet. The
   admin is a single key in the demo; a production registry would use a multisig or a governance contract. No
   identity proofing of issuers beyond the admin's registration.
